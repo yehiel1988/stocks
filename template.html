@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRONSTOCK · Research Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b0f;--p:#0e131a;--p2:#121923;--b:#1b2531;--t:#d9e1ea;--m:#6d7d91;--gold:#c9a24b;--up:#18c27c;--dn:#ef4f4c;--bl:#4c8dff;--am:#f2a93b;--cy:#2ec4d6;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--t);font:13px/1.45 Inter,-apple-system,Segoe UI,sans-serif}
+.num,td.n,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}.m{color:var(--m)}a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tape{display:flex;gap:0;overflow:hidden;background:#05080b;border-bottom:1px solid var(--b);font-size:11px;white-space:nowrap}
+.tape div{padding:6px 16px;border-right:1px solid var(--b);display:flex;gap:8px;align-items:baseline}.tape b{color:var(--m);font-weight:500;letter-spacing:.04em;text-transform:uppercase;font-size:10px}
+.top{display:flex;align-items:center;gap:22px;padding:0 20px;height:52px;border-bottom:1px solid var(--b);background:linear-gradient(180deg,#0d1218,#0a0e13);position:sticky;top:0;z-index:20}
+.logo{white-space:nowrap;flex:none;display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.16em;font-size:13px}.logo i{width:26px;height:26px;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-style:normal;font-size:13px;letter-spacing:0;transform:rotate(45deg)}.logo i span{transform:rotate(-45deg)}
+.logo small{display:block;font-size:9px;color:var(--m);letter-spacing:.22em;font-weight:500}
+nav{flex:none;display:flex;gap:2px;height:100%}nav button{background:none;border:0;color:var(--m);padding:0 14px;font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent}
+nav button:hover{color:var(--t)}nav button.on{color:var(--gold);border-color:var(--gold)}
+.sp{flex:1}.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--b);border-radius:99px;font-size:11px;color:var(--m);font-family:var(--mono);white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--m)}.dot.live{background:var(--up);box-shadow:0 0 8px var(--up)}
+.btn{background:var(--p2);border:1px solid var(--b);color:var(--t);border-radius:6px;padding:5px 11px;font:500 12px Inter;cursor:pointer}.btn:hover{border-color:var(--gold)}
+input,select{background:var(--p);border:1px solid var(--b);color:var(--t);border-radius:6px;padding:7px 10px;font:13px Inter}input:focus,select:focus{outline:none;border-color:var(--gold)}
+main{padding:18px 20px 60px;max-width:1700px;margin:0 auto}
+h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--m);margin:26px 0 10px;font-weight:600;display:flex;align-items:center;gap:10px}h2:after{content:"";flex:1;height:1px;background:var(--b)}h2:first-child{margin-top:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--p);border:1px solid var(--b);border-radius:8px;padding:12px 14px}.kpi .l{font-size:10px;color:var(--m);letter-spacing:.12em;text-transform:uppercase}.kpi .v{font:600 22px var(--mono);margin-top:4px}.kpi .s{font-size:11px;color:var(--m);margin-top:2px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:14px}
+.pos{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:16px;position:relative;overflow:hidden}.pos:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.pos .hd{display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer}.sym{font:700 20px var(--mono);letter-spacing:.02em}.px{font:600 26px var(--mono);text-align:right}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.sig{border:1px solid var(--b);border-radius:8px;padding:9px 11px;background:var(--p2)}.sig .l{font-size:9.5px;color:var(--m);letter-spacing:.14em;text-transform:uppercase}.sig .d{font:700 17px var(--mono);margin:2px 0}.sig .c{font-size:11px;color:var(--m)}
+.bars{display:grid;gap:5px;margin:10px 0}.bar{display:grid;grid-template-columns:86px 1fr 28px;gap:8px;align-items:center;font-size:11px;color:var(--m)}.bar i{height:5px;background:#1a2330;border-radius:3px;overflow:hidden;display:block}.bar i b{display:block;height:100%;border-radius:3px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;padding:10px 0;border-top:1px solid var(--b);border-bottom:1px solid var(--b)}.facts div{font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:.08em}.facts b{display:block;font:600 13px var(--mono);color:var(--t);text-transform:none;letter-spacing:0;margin-top:1px}
+.he{direction:rtl;text-align:right;font-size:12.5px;line-height:1.55;color:#b9c5d3;margin:8px 0}.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;margin-top:8px}.leg div{background:var(--p2);border:1px solid var(--b);border-radius:6px;padding:6px 8px;color:var(--m);direction:rtl;text-align:right}.leg b{color:var(--t);display:block;font-family:var(--mono);direction:ltr;text-align:left}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font:700 11px var(--mono);letter-spacing:.06em}
+.BUY{color:var(--up);background:rgba(24,194,124,.13)}.SELL{color:var(--dn);background:rgba(239,79,76,.13)}.HOLD{color:var(--am);background:rgba(242,169,59,.13)}.ACCUMULATE{color:var(--cy);background:rgba(46,196,214,.13)}.WAIT{color:#8393a7;background:rgba(131,147,167,.12)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+.panel{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:4px 0;overflow:hidden}.panel .row{display:flex;justify-content:space-between;gap:10px;padding:7px 14px;border-bottom:1px solid #151d27;font-size:12px}.panel .row:last-child{border:0}.panel .row:hover{background:var(--p2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:4px 10px;border:1px solid var(--b);border-radius:99px;font-size:11px;color:var(--m);cursor:pointer;background:var(--p)}.chip:hover{color:var(--t)}.chip.on{color:var(--gold);border-color:var(--gold);background:rgba(201,162,75,.08)}
+.tw{border:1px solid var(--b);border-radius:10px;overflow:auto;max-height:calc(100vh - 220px);background:var(--p)}table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:#0b1016;color:var(--m);font:600 10px Inter;letter-spacing:.1em;text-transform:uppercase;padding:9px 10px;text-align:right;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--b)}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #131b25;font-size:12px}tr.r{cursor:pointer}tr.r:hover td{background:var(--p2)}td.s{font:700 12px var(--mono);color:var(--gold)}td.nm{max-width:190px;overflow:hidden;text-overflow:ellipsis;color:var(--m)}
+.sector{margin-bottom:16px}.sector h3{font-size:11px;color:var(--m);letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;font-weight:600}.tiles{display:flex;flex-wrap:wrap;gap:3px}
+.tile{border-radius:4px;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:62px;color:#fff;border:1px solid rgba(255,255,255,.05)}.tile b{font:700 13px var(--mono)}.tile span{font:11px var(--mono);opacity:.9}.tile:hover{outline:1px solid var(--gold)}
+#dr{position:fixed;top:0;right:0;height:100vh;width:520px;max-width:100vw;background:var(--p);border-left:1px solid var(--b);transform:translateX(105%);transition:.22s;z-index:50;overflow:auto;padding:18px;box-shadow:-20px 0 50px rgba(0,0,0,.5)}#dr.on{transform:none}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--m);font-size:22px;cursor:pointer}
+.card{border:1px solid var(--b);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--p2)}.card h3{margin:0 0 8px;font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px}.kv div{display:flex;justify-content:space-between;font-size:12px;border-bottom:1px dotted #1c2632;padding:2px 0}.kv b{font-family:var(--mono);font-weight:600;font-size:12px}
+.list div{padding:4px 0;border-bottom:1px solid #18212c;font-size:12px}.links a{margin-right:12px;font-size:12px}
+.foot{color:var(--m);font-size:11px;text-align:center;padding:30px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:60}.modal.on{display:grid}.modal>div{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:20px;width:440px;max-width:94vw}
+@media(max-width:760px){.grid3,.two{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}nav button{padding:0 8px}.top{gap:10px;overflow:auto}#q{width:160px!important}}
+</style></head><body>
+<div class="tape" id="tape"></div>
+<div class="top">
+  <div class="logo"><i><span>I</span></i><div>IRONSTOCK<small>RESEARCH DESK</small></div></div>
+  <nav id="nav"><button data-v="desk" class="on">Desk</button><button data-v="watch">Watchlist</button><button data-v="map">Sectors</button><button data-v="events">Events</button></nav>
+  <div class="sp"></div>
+  <input id="q" placeholder="Search ticker, company, news, insider, analyst…  ( / )" style="width:340px">
+  <span class="pill"><span class="dot" id="ld"></span><span id="ls">SNAPSHOT</span></span>
+  <button class="btn" onclick="document.getElementById('md').classList.add('on')">⚙ Live</button>
+</div>
+<main id="app"></main>
+<div id="dr"></div>
+<div class="modal" id="md"><div>
+  <h3 style="margin:0 0 6px">Live quotes (Finnhub)</h3>
+  <p class="m" style="margin:0 0 12px;font-size:12px">Optional. Paste a free Finnhub API key to refresh the portfolio prices and signals every 15 seconds. The key stays in this browser only (localStorage).</p>
+  <input id="key" placeholder="Finnhub API key" style="width:100%;margin-bottom:12px">
+  <div style="display:flex;gap:8px;justify-content:flex-end"><a href="https://finnhub.io/register" target="_blank" style="margin-right:auto;align-self:center">Get a key</a><button class="btn" onclick="document.getElementById('md').classList.remove('on')">Cancel</button><button class="btn" style="border-color:var(--gold);color:var(--gold)" onclick="saveKey()">Save & start</button></div>
+</div></div>
+<script>
+const D=__DATA__,TAPE=__TAPE__,PORT=__PORT__,TS="__TS__";
+const $=id=>document.getElementById(id),BY={};D.forEach(d=>BY[d.symbol]=d);
+const f=(x,d=2)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(x,d=1)=>x==null||isNaN(x)?'–':(x>0?'+':'')+(x*100).toFixed(d)+'%';
+const big=x=>x==null?'–':Math.abs(x)>=1e12?(x/1e12).toFixed(2)+'T':Math.abs(x)>=1e9?(x/1e9).toFixed(1)+'B':Math.abs(x)>=1e6?(x/1e6).toFixed(0)+'M':f(x,0);
+const cl=x=>x==null?'':x>=0?'up':'dn',clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const num=s=>{if(s==null)return null;const v=parseFloat(String(s).replace(/[,%]/g,''));return isNaN(v)?null:v};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let live={},key=(()=>{try{return localStorage.getItem('finnhubKey')||''}catch(e){return''}})(),timer=null;
+const price=d=>live[d.symbol]?.c??d.price, prev=d=>live[d.symbol]?.pc??d.prev, chg=d=>{const p=price(d),q=prev(d);return p&&q?p/q-1:null};
+async function pull(){let ok=0;for(const s of PORT.filter(s=>!s.includes('.'))){try{const r=await fetch(`https://finnhub.io/api/v1/quote?symbol=${s}&token=${key}`);const j=await r.json();if(j&&j.c){live[s]=j;ok++}}catch(e){}}
+ $('ld').className='dot'+(ok?' live':'');$('ls').textContent=ok?`LIVE ${new Date().toLocaleTimeString()}`:'LIVE ERR (check key)';SIG={};render()}
+function saveKey(){key=$('key').value.trim();try{localStorage.setItem('finnhubKey',key)}catch(e){}$('md').classList.remove('on');startLive()}
+function startLive(){clearInterval(timer);if(!key)return;pull();timer=setInterval(pull,15000)}
+const POS=['beat','beats','surge','record','upgrade','contract','award','partnership','growth','soar','rally','expand','approval','approved','win','wins','deal','raise','raised','strong','outperform','bullish','buy'],
+NEG=['miss','misses','downgrade','lawsuit','recall','delay','cut','plunge','drop','probe','investigation','fraud','layoff','weak','loss','losses','fall','warns','warning','bearish','default','sell','scandal','crash'];
+const allNews=d=>{const seen=new Set();return [...(d.fv?.news||[]),...(d.news||[])].filter(n=>n.title&&!seen.has(n.title)&&seen.add(n.title))};
+const insNet=d=>{let b=0,s=0;(d.fv?.insiders||[]).forEach(i=>{const t=(i.tx||'').toLowerCase();if(t.includes('proposed'))return;if(t.includes('buy'))b++;else if(t.includes('sale'))s++});return{b,s}};
+const days=d=>{const e=d.earnings&&d.earnings.slice(0,10);if(!e)return null;const x=(new Date(e)-new Date(new Date().toDateString()))/864e5;return isNaN(x)?null:Math.round(x)};
+let SIG={};
+function sig(d){if(SIG[d.symbol])return SIG[d.symbol];const p=price(d),pct=(chg(d)??0)*100,R=[];
+ let fun=5;if(d.revg!=null){fun+=d.revg>.2?1.5:d.revg>.08?.8:d.revg<0?-1:0}if(d.om!=null){fun+=d.om>.25?1:d.om>.1?.5:d.om<0?-1.5:0}if(d.roe!=null&&d.roe>.2)fun+=.5;if(d.fcf!=null)fun+=d.fcf>0?.5:-.5;if(d.de!=null&&d.de>200)fun-=.7;if(d.pe!=null)fun+=d.pe>0&&d.pe<25?.5:d.pe>60?-.5:0;fun=clamp(Math.round(fun),1,10);
+ const tvr=d.tv?.['Recommend.All'];let mom=pct>4?9:pct>2?8:pct>.8?7:pct>0?6:pct>-1?5:pct>-3?4:3;
+ let tec=tvr!=null?5+tvr*3.5:5;tec=tec*.6+mom*.4;const rsi=d.tv?.RSI??d.rsi;if(rsi!=null){if(rsi<30)tec+=.4;if(rsi>75)tec-=.6}
+ if(d.sma200&&p)tec+=p>d.sma200?.4:-.4;tec=clamp(Math.round(tec),1,10);
+ let st=5;if(d.recmean!=null)st+=(3-d.recmean)*1.4;const up=d.tgt&&p?d.tgt/p-1:null;if(up!=null)st+=up>.3?1:up>.1?.5:up<-.1?-1:0;const ins=insNet(d);if(ins.b>ins.s)st+=.7;else if(ins.s>=5&&ins.b===0)st-=.4;st=clamp(Math.round(st),1,10);
+ const rv=d.vol&&d.avgvol?d.vol/d.avgvol:num(d.fv?.snap?.['Rel Volume']);const vol=rv==null?5:rv>=2?9:rv>=1.5?8:rv>=1.15?7:rv>=.85?6:rv>=.6?4:3;
+ let ps=0,ng=0;const nws=allNews(d);nws.forEach(n=>{const t=n.title.toLowerCase();POS.forEach(w=>{if(t.includes(w))ps++});NEG.forEach(w=>{if(t.includes(w))ng++})});const nw=nws.length?clamp(5+ps-ng,1,10):5;
+ const avg=(fun+tec+st+vol+nw)/5;
+ const dec=iron=>iron?(pct<-3?'ACCUMULATE':avg>=6?'HOLD':'WAIT'):(avg>=8&&vol>=7?'BUY':pct>2.5&&avg>=7?'BUY':pct<-3&&nw<5?'SELL':pct<-1.5&&tec<5?'SELL':avg>=6.5?'HOLD':'WAIT');
+ const vv=d.tv?.['Volatility.D']??0,risk=vv>4.2?'HIGH':vv>2.2?'MEDIUM':'LOW',atr=num(d.fv?.snap?.['ATR (14)']);
+ const conf=clamp(Math.round(avg*9+(live[d.symbol]?2:-4)-(nws.length?0:6)),40,90);
+ if(tvr!=null)R.push(`דירוג טכני TradingView: ${tvr>=.5?'Strong Buy':tvr>=.1?'Buy':tvr>-.1?'Neutral':tvr>-.5?'Sell':'Strong Sell'}`);
+ if(rsi!=null)R.push(`RSI ${rsi.toFixed(0)}${rsi<30?' — מכירת יתר':rsi>70?' — קנייה מוגזמת':''}`);
+ if(d.sma200&&p)R.push(p>d.sma200?'מעל ממוצע 200 יום':'מתחת לממוצע 200 יום');
+ if(up!=null)R.push(`פוטנציאל לפי יעד אנליסטים ${(up*100).toFixed(0)}%`);
+ if(d.revg!=null)R.push(`צמיחת הכנסות ${(d.revg*100).toFixed(0)}%`);
+ if(ins.s||ins.b)R.push(`בעלי עניין: ${ins.b} קניות / ${ins.s} מכירות לאחרונה`);
+ const de=days(d);if(de!=null&&de>=0&&de<=21)R.push(`דוחות בעוד ${de} ימים — סיכון אירוע`);
+ if(rv!=null&&rv>1.5)R.push(`נפח חריג ×${rv.toFixed(1)}`);
+ const buf=fun>=8&&d.pe!=null&&d.pe<25?['BUY','איכות עסקית גבוהה במכפיל סביר']:fun<5?['AVOID','איכות עסקית חלשה / רווחיות לא מוכחת']:['HOLD','דורש מרווח ביטחון גדול יותר'];
+ const sor=tec>=7?['LONG','מומנטום ורפלקסיביות תומכים']:tec<=4?['SHORT BIAS','מומנטום שלילי']:['NEUTRAL','אין אות כיוון ברור'];
+ const dal=risk==='HIGH'?['UNDERWEIGHT','תנודתיות גבוהה — פוזיציה מוקטנת']:avg>=7?['OVERWEIGHT','איכות ויציבות — חלק מהליבה']:['NEUTRAL','הקצאה ניטרלית'];
+ return SIG[d.symbol]={fun,tec,st,vol,nw,avg,active:dec(false),iron:dec(true),risk,conf,zone:p?`${f(p*.984)} – ${f(p*1.014)}`:'–',stop:p?f(atr?p-2*atr:p*.935):'–',stopNote:atr?'2×ATR':'−6.5%',R,up,rv,ins,buf,sor,dal}}
+const scol=v=>v>=7?'var(--up)':v>=5?'var(--am)':'var(--dn)';
+const bars=s=>[['Fundamental',s.fun],['Technical',s.tec],['Street',s.st],['Volume',s.vol],['News',s.nw]].map(([l,v])=>`<div class=bar><span>${l}</span><i><b style="width:${v*10}%;background:${scol(v)}"></b></i><span class=num style="color:${scol(v)}">${v}</span></div>`).join('');
+function spark(a,h=54,w=420){if(!a||a.length<3)return'<div class=m style="height:'+h+'px">no price history</div>';const mn=Math.min(...a),mx=Math.max(...a),pts=a.map((v,i)=>(i/(a.length-1)*w).toFixed(1)+','+(h-3-(v-mn)/(mx-mn||1)*(h-6)).toFixed(1)),up=a[a.length-1]>=a[0],c=up?'#18c27c':'#ef4f4c',id='g'+(up?'u':'d');return`<svg width=100% viewBox="0 0 ${w} ${h}" preserveAspectRatio=none style="display:block"><defs><linearGradient id=${id} x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="${c}" stop-opacity=.25 /><stop offset=1 stop-color="${c}" stop-opacity=0 /></linearGradient></defs><polygon fill="url(#${id})" points="0,${h} ${pts.join(' ')} ${w},${h}"/><polyline fill=none stroke="${c}" stroke-width=1.6 points="${pts.join(' ')}"/></svg>`}
+const kv=a=>'<div class=kv>'+a.map(([k,v])=>`<div><span class=m>${k}</span><b>${v}</b></div>`).join('')+'</div>';
+let view='desk',sort=['mcap',-1],preset=null,sec='';
+const PRE={'Oversold (RSI<35)':d=>(d.tv?.RSI??d.rsi)<35,'Near 52w high':d=>d.price&&d.hi52&&d.price/d.hi52>.95,'Upside >30%':d=>sig(d).up>.3,'Insider buying':d=>sig(d).ins.b>0,'Earnings ≤14d':d=>{const x=days(d);return x!=null&&x>=0&&x<=14},'Short >10%':d=>(d.short??0)>.1||num(d.fv?.snap?.['Short Float'])>10,'Buy signal':d=>sig(d).active==='BUY','TV Strong Buy':d=>d.tv?.['Recommend.All']>=.5,'Down >5% today':d=>chg(d)<-.05};
+function tapeHTML(){$('tape').innerHTML=TAPE.map(t=>`<div><b>${t.n}</b><span class=num>${f(t.p,t.p<20?3:2)}</span><span class="num ${cl(t.c)}">${pc(t.c,2)}</span></div>`).join('')+`<div style="margin-left:auto"><b>Data</b><span class=num>${TS}</span></div>`}
+function posCard(d){const s=sig(d),p=price(d),c=chg(d);return`<div class=pos><div class=hd onclick="open_('${d.symbol}')"><div><div class=sym>${d.symbol}</div><div class=m>${esc(d.name)} · ${esc(d.sector||'')}</div></div><div><div class=px>${f(p)}</div><div class="num ${cl(c)}" style="text-align:right">${pc(c,2)}</div></div></div>
+ <div style="margin-top:8px">${spark(d.spark)}</div>
+ <div class=sigs><div class=sig><div class=l>Active trading</div><div class=d><span class="badge ${s.active}">${s.active}</span></div><div class=c>Confidence ${s.conf}% · Risk ${s.risk}</div></div><div class=sig><div class=l>Iron portfolio (long-term)</div><div class=d><span class="badge ${s.iron}">${s.iron}</span></div><div class=c>Zone $${s.zone}</div></div></div>
+ <div class=bars>${bars(s)}</div>
+ <div class=facts><div>P/E<b>${f(d.pe,1)}</b></div><div>Fwd P/E<b>${f(d.fpe,1)}</b></div><div>Rev growth<b>${pc(d.revg,0)}</b></div><div>Op margin<b>${pc(d.om,0)}</b></div><div>RSI<b>${f(d.tv?.RSI??d.rsi,0)}</b></div><div>vs 52w high<b>${pc(d.price&&d.hi52?d.price/d.hi52-1:null,0)}</b></div><div>Target upside<b>${pc(s.up,0)}</b></div><div>Next earnings<b>${(d.earnings||'–').slice(5,10)}</b></div></div>
+ <div class=he>${s.R.slice(0,6).join(' · ')}</div>
+ <div class=m style="font-size:11px">Active stop: <b class=num style="color:var(--t)">$${s.stop}</b> (${s.stopNote})</div>
+ <div class=leg><div>Buffett<b>${s.buf[0]}</b>${s.buf[1]}</div><div>Soros<b>${s.sor[0]}</b>${s.sor[1]}</div><div>Dalio<b>${s.dal[0]}</b>${s.dal[1]}</div></div></div>`}
+function rowsList(arr,fn){return arr.length?arr.map(fn).join(''):'<div class="row m">—</div>'}
+function vDesk(){const P=PORT.map(s=>BY[s]).filter(Boolean),W=D.filter(d=>chg(d)!=null);
+ const adv=W.filter(d=>chg(d)>0).length,avgc=W.reduce((a,d)=>a+chg(d),0)/(W.length||1),rsis=D.map(d=>d.tv?.RSI??d.rsi).filter(x=>x!=null),avgr=rsis.reduce((a,b)=>a+b,0)/(rsis.length||1);
+ const pAvg=P.reduce((a,d)=>a+(chg(d)||0),0)/(P.length||1),sorted=[...W].sort((a,b)=>chg(b)-chg(a));
+ const ern=D.map(d=>[d,days(d)]).filter(x=>x[1]!=null&&x[1]>=0&&x[1]<=21).sort((a,b)=>a[1]-b[1]).slice(0,8);
+ const insb=D.filter(d=>sig(d).ins.b>0).slice(0,8),buys=D.filter(d=>sig(d).active==='BUY').slice(0,8);
+ const R=(arr,fn)=>`<div class=panel>${rowsList(arr,fn)}</div>`,T=t=>`<div class=m style="margin-bottom:6px;font-size:11px;letter-spacing:.12em">${t}</div>`;
+ const line=(d,right)=>`<div class=row style="cursor:pointer" onclick="open_('${d.symbol}')"><b class=num>${d.symbol}</b><span class=m>${esc(d.name)}</span>${right}</div>`;
+ return`<h2>Portfolio snapshot</h2><div class=kpis>
+ <div class=kpi><div class=l>Portfolio day</div><div class="v ${cl(pAvg)}">${pc(pAvg,2)}</div><div class=s>${P.map(d=>d.symbol).join(' · ')}</div></div>
+ <div class=kpi><div class=l>Watchlist day (avg)</div><div class="v ${cl(avgc)}">${pc(avgc,2)}</div><div class=s>${D.length} names</div></div>
+ <div class=kpi><div class=l>Breadth</div><div class=v>${adv}<span class=m style="font-size:14px"> / ${W.length-adv}</span></div><div class=s>advancers / decliners</div></div>
+ <div class=kpi><div class=l>Avg RSI</div><div class=v>${f(avgr,0)}</div><div class=s>${D.filter(d=>(d.tv?.RSI??d.rsi)<35).length} oversold · ${D.filter(d=>(d.tv?.RSI??d.rsi)>70).length} overbought</div></div>
+ <div class=kpi><div class=l>Top / bottom</div><div class=v style="font-size:15px"><span class=up>${sorted[0]?.symbol} ${pc(chg(sorted[0]),1)}</span><br><span class=dn>${sorted.at(-1)?.symbol} ${pc(chg(sorted.at(-1)),1)}</span></div></div></div>
+ <h2>Core positions</h2><div class=grid3>${P.map(posCard).join('')}</div>
+ <h2>Desk radar</h2><div class=two>
+ <div>${T('EARNINGS · NEXT 21 DAYS')}${R(ern,([d,x])=>line(d,`<span class=num>${d.earnings.slice(0,10)} · ${x}d</span>`))}</div>
+ <div>${T('ACTIVE "BUY" SIGNALS')}${R(buys,d=>line(d,`<span class="num ${cl(chg(d))}">${pc(chg(d),1)}</span>`))}</div>
+ <div>${T('INSIDER BUYING')}${R(insb,d=>line(d,`<span class=num>${sig(d).ins.b} buys</span>`))}</div>
+ <div>${T('BIGGEST MOVERS')}${R([...sorted.slice(0,4),...sorted.slice(-4)],d=>line(d,`<span class="num ${cl(chg(d))}">${pc(chg(d),1)}</span>`))}</div></div>
+ <div class=foot>For informational purposes only · not investment advice · signals are rule-based heuristics computed from Yahoo Finance, Finviz and TradingView data</div>`}
+const COLS=[['symbol','Ticker'],['name','Name'],['px','Price'],['chg','Day',v=>pc(v),1],['ret1m','1M',v=>pc(v),1],['ret3m','3M',v=>pc(v),1],['ret1y','1Y',v=>pc(v,0),1],['mcap','Mkt cap',big],['pe','P/E',v=>f(v,1)],['revg','Rev gr.',v=>pc(v,0),1],['om','Op mgn',v=>pc(v,0)],['rsi','RSI',v=>f(v,0)],['fromhi','vs 52wH',v=>pc(v,0),1],['up','Upside',v=>pc(v,0),1],['score','Score',v=>f(v,1)],['act','Signal']];
+function rowVal(d,k){const s=sig(d);return k=='px'?price(d):k=='chg'?chg(d):k=='rsi'?(d.tv?.RSI??d.rsi):k=='fromhi'?(d.price&&d.hi52?d.price/d.hi52-1:null):k=='up'?s.up:k=='score'?s.avg:k=='act'?s.active:d[k]}
+const BL={};function blob(d){return BL[d.symbol]||(BL[d.symbol]=JSON.stringify([d.symbol,d.name,d.sector,d.industry,d.rec,allNews(d).map(n=>n.title),(d.insiders||[]).map(i=>[i.who,i.tx]),(d.fv?.insiders||[]).map(i=>[i.who,i.role,i.tx]),(d.holders||[]).map(h=>h.name),(d.ratings||[]).map(r=>[r.firm,r.to]),d.fv?.snap&&[d.fv.snap.Index,d.fv.snap.Country],d.tv&&[d.tv.description,d.tv.sector,d.tv.industry]]).toLowerCase())}
+function matches(d,q){return !q||q.toLowerCase().split(/\s+/).every(w=>blob(d).includes(w))}
+function vWatch(){const q=$('q').value;let rows=D.filter(d=>matches(d,q)&&(!sec||d.sector===sec)&&(!preset||PRE[preset](d)));
+ rows.sort((a,b)=>{let x=rowVal(a,sort[0]),y=rowVal(b,sort[0]);if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*sort[1]});
+ const secs=[...new Set(D.map(d=>d.sector).filter(Boolean))].sort();
+ return`<h2>Watchlist · ${rows.length} of ${D.length}</h2><div class=tools><select onchange="sec=this.value;render()"><option value="">All sectors</option>${secs.map(s=>`<option ${s===sec?'selected':''}>${s}</option>`).join('')}</select><div class=chips>${Object.keys(PRE).map(k=>`<span class="chip ${preset===k?'on':''}" onclick="preset=preset==='${k}'?null:'${k}';render()">${k}</span>`).join('')}</div></div>
+ <div class=tw><table><thead><tr>${COLS.map(c=>`<th onclick="sortBy('${c[0]}')">${c[1]}${sort[0]==c[0]?(sort[1]>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(d=>`<tr class=r onclick="open_('${d.symbol}')">${COLS.map(c=>{const k=c[0];if(k=='symbol')return`<td class=s>${d.symbol}</td>`;if(k=='name')return`<td class=nm>${esc(d.name)}</td>`;const v=rowVal(d,k);if(k=='act')return`<td><span class="badge ${v}">${v}</span></td>`;if(k=='px')return`<td class=n>${f(v)}</td>`;return`<td class="n ${c[3]?cl(v):''}">${c[2]?c[2](v):v??'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+function sortBy(k){sort=[k,sort[0]==k?-sort[1]:-1];render()}
+function heat(c){if(c==null)return'#222b36';const a=clamp(Math.abs(c)*100/5,0,1);return c>=0?`rgba(24,${120+Math.round(a*74)},${70+Math.round(a*20)},${.35+a*.6})`:`rgba(${180+Math.round(a*60)},${70-Math.round(a*20)},${70-Math.round(a*20)},${.35+a*.6})`}
+function vMap(){const q=$('q').value,G={};D.filter(d=>matches(d,q)).forEach(d=>(G[d.sector||'ETF / Other']=G[d.sector||'ETF / Other']||[]).push(d));
+ return`<h2>Sector heatmap · size = market cap, colour = day change</h2>`+Object.entries(G).sort((a,b)=>b[1].length-a[1].length).map(([s,arr])=>{const avg=arr.reduce((a,d)=>a+(chg(d)||0),0)/arr.length;return`<div class=sector><h3>${s} <span class="num ${cl(avg)}">${pc(avg,2)}</span> <span class=m>· ${arr.length}</span></h3><div class=tiles>${arr.sort((a,b)=>(b.mcap||0)-(a.mcap||0)).map(d=>{const w=clamp(70+Math.sqrt((d.mcap||2e8)/1e9)*7,70,230);return`<div class=tile style="width:${w}px;background:${heat(chg(d))}" onclick="open_('${d.symbol}')"><b>${d.symbol}</b><span>${pc(chg(d),1)}</span></div>`}).join('')}</div></div>`}).join('')}
+function vEvents(){const q=$('q').value,S=D.filter(d=>matches(d,q));
+ const ern=S.map(d=>[d,days(d)]).filter(x=>x[1]!=null&&x[1]>=0).sort((a,b)=>a[1]-b[1]).slice(0,25);
+ const ins=[];S.forEach(d=>(d.fv?.insiders||[]).forEach(i=>ins.push({...i,s:d.symbol})));
+ const news=[];S.forEach(d=>allNews(d).forEach(n=>news.push({...n,s:d.symbol})));
+ return`<h2>Events & flow</h2><div class=two>
+ <div><div class=m style="margin-bottom:6px;font-size:11px;letter-spacing:.12em">EARNINGS CALENDAR</div><div class=panel>${rowsList(ern,([d,x])=>`<div class=row style="cursor:pointer" onclick="open_('${d.symbol}')"><b class=num>${d.symbol}</b><span class=m>${esc(d.name)}</span><span class=num>${d.earnings.slice(0,10)} · ${x}d</span></div>`)}</div></div>
+ <div><div class=m style="margin-bottom:6px;font-size:11px;letter-spacing:.12em">INSIDER TRANSACTIONS (FINVIZ)</div><div class=panel>${rowsList(ins.filter(i=>!/proposed/i.test(i.tx)).slice(0,40),i=>`<div class=row style="cursor:pointer" onclick="open_('${i.s}')"><b class=num>${i.s}</b><span class=m>${esc(i.who)} · ${esc(i.role)}</span><span class="num ${/buy/i.test(i.tx)?'up':'dn'}">${esc(i.tx)} $${esc(i.value)}</span></div>`)}</div></div></div>
+ <h2>News flow</h2><div class=panel>${rowsList(news.slice(0,60),n=>`<div class=row><span><b class=num style="color:var(--gold);cursor:pointer" onclick="open_('${n.s}')">${n.s}</b> &nbsp;<a target=_blank href="${esc(n.url)}">${esc(n.title)}</a></span><span class="m num">${esc(n.src||'')} ${esc(n.date||'')}</span></div>`)}</div>`}
+function open_(s){const d=BY[s];if(!d)return;const g=sig(d),pos=d.price&&d.hi52&&d.lo52?(d.price-d.lo52)/(d.hi52-d.lo52)*100:null,tv=d.tv,fs=d.fv?.snap||{};
+ const rate=v=>v==null?'–':v>=.5?'Strong Buy':v>=.1?'Buy':v>-.1?'Neutral':v>-.5?'Sell':'Strong Sell',rc=v=>v>=.1?'up':v<=-.1?'dn':'';
+ $('dr').innerHTML=`<button class=x onclick="$('dr').classList.remove('on')">×</button><div class=sym>${d.symbol}</div><div class=m>${esc(d.name)} · ${esc(d.sector||'')} · ${esc(d.industry||'')}</div>
+ <div style="display:flex;justify-content:space-between;align-items:baseline;margin:8px 0"><span class=px style="font-size:28px">${f(price(d))}</span><span class="num ${cl(chg(d))}" style="font-size:15px">${pc(chg(d),2)}</span></div>${spark(d.spark,70)}
+ <div class=links style="margin:8px 0"><a target=_blank href="https://finance.yahoo.com/quote/${d.symbol}">Yahoo</a><a target=_blank href="https://finviz.com/quote.ashx?t=${d.symbol}">Finviz</a><a target=_blank href="https://www.tradingview.com/symbols/${d.symbol.replace('.','-')}/">TradingView</a><a target=_blank href="https://www.quantconnect.com/research">QuantConnect</a></div>
+ <div class=sigs><div class=sig><div class=l>Active</div><div class=d><span class="badge ${g.active}">${g.active}</span></div><div class=c>Conf ${g.conf}% · ${g.risk} risk</div></div><div class=sig><div class=l>Iron</div><div class=d><span class="badge ${g.iron}">${g.iron}</span></div><div class=c>Stop $${g.stop}</div></div></div>
+ <div class=bars>${bars(g)}</div><div class=he>${g.R.join(' · ')}</div>
+ <div class=card><h3>Valuation</h3>${kv([['Mkt cap',big(d.mcap)],['EV',big(d.ev)],['P/E',f(d.pe,1)],['Fwd P/E',f(d.fpe,1)],['PEG',f(d.peg)],['P/S',f(d.ps,1)],['P/B',f(d.pb,1)],['EV/EBITDA',f(d.evebitda,1)],['EPS ttm',f(d.eps)],['EPS fwd',f(d.feps)]])}</div>
+ <div class=card><h3>Quality & growth</h3>${kv([['Revenue',big(d.rev)],['Rev growth',pc(d.revg)],['Earnings growth',pc(d.earng)],['Gross mgn',pc(d.gm)],['Op mgn',pc(d.om)],['Net mgn',pc(d.nm)],['ROE',pc(d.roe)],['ROA',pc(d.roa)],['FCF',big(d.fcf)],['Cash',big(d.cash)],['Debt',big(d.debt)],['Debt/Eq',f(d.de,0)]])}</div>
+ <div class=card><h3>Trading & risk</h3>${kv([['Beta',f(d.beta)],['Vol 30d',pc(d.vol30,0)],['Short float',pc(d.short)],['Days to cover',f(d.shortratio,1)],['Rel volume',g.rv?f(g.rv)+'×':'–'],['Avg vol',big(d.avgvol)],['Institutions',pc(d.inst)],['Insiders',pc(d.insd)],['Next earnings',(d.earnings||'–').slice(0,10)],['Ex-div',d.exdiv||'–']])}<div class=m style="margin-top:6px;font-size:11px">52w ${f(d.lo52)} – ${f(d.hi52)}</div><div style="height:5px;background:#1a2330;border-radius:3px;position:relative;margin:5px 0"><i style="position:absolute;left:${pos??0}%;top:-3px;width:3px;height:11px;background:var(--gold)"></i></div></div>
+ ${tv?`<div class=card><h3>TradingView technicals</h3>${kv([['Overall',`<span class="${rc(tv['Recommend.All'])}">${rate(tv['Recommend.All'])}</span>`],['MAs',`<span class="${rc(tv['Recommend.MA'])}">${rate(tv['Recommend.MA'])}</span>`],['Oscillators',`<span class="${rc(tv['Recommend.Other'])}">${rate(tv['Recommend.Other'])}</span>`],['RSI',f(tv.RSI,1)],['MACD',f(tv['MACD.macd'])],['ADX',f(tv.ADX,1)],['Stoch K',f(tv['Stoch.K'],1)],['CCI',f(tv.CCI20,1)],['1W',f(tv['Perf.W'],1)+'%'],['1M',f(tv['Perf.1M'],1)+'%'],['3M',f(tv['Perf.3M'],1)+'%'],['YTD',f(tv['Perf.YTD'],1)+'%']])}</div>`:''}
+ ${Object.keys(fs).length?`<div class=card><h3>Finviz snapshot</h3>${kv(['Index','Country','Employees','Target Price','Recom','Insider Own','Insider Trans','Inst Own','Inst Trans','Short Float','Short Interest','ROIC','Perf Week','Perf Month','Perf Quarter','Perf YTD','SMA20','SMA50','SMA200','ATR (14)','Rel Volume','Earnings','Optionable'].filter(k=>fs[k]).map(k=>[k,fs[k]]))}</div>`:''}
+ <div class=card><h3>Analysts (${d.nan||0}) · ${esc(d.rec||'–')}</h3>${kv([['Mean target',f(d.tgt)],['Upside',pc(g.up)],['Low',f(d.tgtlo)],['High',f(d.tgthi)]])}<div class=list>${(d.ratings||[]).map(r=>`<div>${r.date} · <b>${esc(r.firm)}</b> ${esc(r.action)}: ${esc(r.from||'')} → ${esc(r.to)}</div>`).join('')}</div></div>
+ <div class=card><h3>Top institutions</h3><div class=list>${(d.holders||[]).map(h=>`<div>${esc(h.name)} <span class=m>${pc(h.pct)} (Δ ${pc(h.chg)})</span></div>`).join('')||'–'}</div></div>
+ <div class=card><h3>Insider trades</h3><div class=list>${(d.fv?.insiders?.length?d.fv.insiders.map(i=>`<div>${esc(i.date)} · ${esc(i.who)} <span class=m>(${esc(i.role)})</span>: <b>${esc(i.tx)}</b> ${esc(i.shares)} @ ${esc(i.price)}</div>`):(d.insiders||[]).map(i=>`<div>${esc(i.date)} · ${esc(i.who)}: ${esc(i.tx)}</div>`)).join('')||'–'}</div></div>
+ <div class=card><h3>News</h3><div class=list>${allNews(d).map(n=>`<div><a target=_blank href="${esc(n.url)}">${esc(n.title)}</a> <span class=m>${esc(n.src||'')} ${esc(n.date||'')}</span></div>`).join('')||'–'}</div></div>`;
+ $('dr').classList.add('on')}
+function render(){const V={desk:vDesk,watch:vWatch,map:vMap,events:vEvents};$('app').innerHTML=V[view]();document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
+$('q').oninput=()=>{if(view==='desk')view='watch';render()};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('dr').classList.remove('on');if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('q').focus()}});
+tapeHTML();render();if(key){$('key').value=key;startLive()}
+</script></body></html>
