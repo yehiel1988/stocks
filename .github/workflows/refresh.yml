@@ -1,0 +1,31 @@
+name: refresh-data
+on:
+  schedule:
+    - cron: "*/30 13-21 * * 1-5"   # every 30 min during US market hours (UTC)
+    - cron: "15 6 * * *"            # daily overnight refresh
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Fetch Finviz + TradingView (keeps last good data on failure)
+        run: python fetch_sites.py tickers.txt
+        continue-on-error: true
+      - name: Build site (keeps previous index.html if rate-limited)
+        run: python build.py tickers.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "refresh-bot"
+          git config user.email "refresh-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "no changes" || (git commit -m "data refresh $(date -u +'%Y-%m-%d %H:%M UTC')" && git push)

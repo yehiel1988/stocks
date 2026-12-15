@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 """Pulls per-ticker data from Finviz (snapshot, insiders, news) and TradingView (technical ratings) -> sites.json"""
-import re, json, sys, time, html, urllib.request, urllib.parse
+import re, json, sys, time, html, urllib.request, urllib.parse, urllib.error
 from concurrent.futures import ThreadPoolExecutor
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15"
+import random, os
+UAS = ["Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+       "Mozilla/5.0 (X11; Linux x86_64; rv:125.0) Gecko/20100101 Firefox/125.0"]
+UA = UAS[0]
 tickers = list(dict.fromkeys(t.upper() for t in re.split(r"[\s,;]+", open(sys.argv[1] if len(sys.argv) > 1 else "tickers.txt").read()) if t))
 clean = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 def get(url, data=None, headers=None):
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
-    return urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": random.choice(UAS), "Accept-Language": "en-US,en;q=0.9", **(headers or {})})
+            return urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429, 503) and attempt < 3: time.sleep(4 * (attempt + 1) + random.random() * 3); continue
+            raise
+        except Exception:
+            if attempt < 3: time.sleep(2 * (attempt + 1)); continue
+            raise
 
 def finviz(sym):
     if "." in sym: return {"sym": sym, "skip": "non-US"}
     try:
-        time.sleep(0.5)
+        time.sleep(0.8 + random.random() * 0.8)
         h = get(f"https://finviz.com/quote.ashx?t={urllib.parse.quote(sym)}&p=d")
         snap = {}
         t = h[h.find("snapshot-table2"):]; cut = t.find("fv-insider"); t = t[:cut] if cut > 0 else t[:200000]
@@ -55,7 +67,14 @@ def tradingview():
     return out
 
 tv = tradingview()
-with ThreadPoolExecutor(3) as ex: fv = {r["sym"]: r for r in ex.map(finviz, tickers)}
-res = {s: {"finviz": fv.get(s), "tv": tv.get(s)} for s in tickers}
+with ThreadPoolExecutor(2) as ex: fv = {r["sym"]: r for r in ex.map(finviz, tickers)}
+prevs = json.load(open("sites.json")) if os.path.exists("sites.json") else {}
+res = {}
+for s_ in tickers:
+    f_, t_ = fv.get(s_), tv.get(s_)
+    p_ = prevs.get(s_) or {}
+    if not (f_ and (f_.get("snap") or f_.get("skip"))) and p_.get("finviz") and p_["finviz"].get("snap"): f_ = p_["finviz"]   # keep last good
+    if not t_ and p_.get("tv"): t_ = p_["tv"]
+    res[s_] = {"finviz": f_, "tv": t_}
 json.dump(res, open("sites.json", "w"))
 print(f"finviz ok {sum(1 for v in fv.values() if v.get('snap'))}/{len(tickers)}, tradingview ok {len(tv)}/{len(tickers)}")

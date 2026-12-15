@@ -75,7 +75,25 @@ def fetch(sym):
         out["error"] = str(e)[:120]
     return out
 
-with ThreadPoolExecutor(8) as ex: data = list(ex.map(fetch, tickers))
+import os, time, random
+os.makedirs("data", exist_ok=True)
+cache = json.load(open("data/cache.json")) if os.path.exists("data/cache.json") else {}
+
+def fetch_retry(sym):
+    """Retry with backoff; fall back to the last good snapshot so a blocked/limited run never blanks the site."""
+    for attempt in range(3):
+        d = fetch(sym)
+        if not d["error"] and d.get("price") is not None: d["stale"] = False; return d
+        time.sleep(2 * (attempt + 1) + random.random())
+    if sym in cache:
+        d = dict(cache[sym]); d["stale"] = True; return d
+    return d
+
+with ThreadPoolExecutor(4) as ex: data = list(ex.map(fetch_retry, tickers))
+fresh = sum(1 for d in data if not d.get("stale") and d.get("price") is not None)
+if fresh < 0.5 * len(tickers) and os.path.exists("index.html"):
+    print(f"only {fresh}/{len(tickers)} fresh (likely rate-limited) - keeping previous index.html"); sys.exit(0)
+json.dump({d["symbol"]: d for d in data}, open("data/cache.json", "w"))
 import os
 sites = json.load(open('sites.json')) if os.path.exists('sites.json') else {}
 for d in data:
@@ -89,8 +107,10 @@ for s, n in TAPE_SYMS:
         c = yf.Ticker(s).history(period="5d")["Close"].dropna()
         tape.append({"s": s, "n": n, "p": float(c.iloc[-1]), "c": float(c.iloc[-1] / c.iloc[-2] - 1)})
     except Exception: pass
+if len(tape) < 5 and os.path.exists('data/tape.json'): tape = json.load(open('data/tape.json'))
+elif tape: json.dump(tape, open('data/tape.json', 'w'))
 port = [t.upper() for t in re.split(r"[\s,;]+", open("portfolio.txt").read()) if t] if os.path.exists("portfolio.txt") else []
-ts = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+ts = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
 html = open("template.html", encoding="utf-8").read().replace("__DATA__", json.dumps(data)).replace("__TAPE__", json.dumps(tape)).replace("__PORT__", json.dumps(port)).replace("__TS__", ts)
 open("index.html", "w", encoding="utf-8").write(html)
 print(f"{len(data)} tickers, {sum(1 for d in data if d['error'])} errors -> index.html")
